@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>La Belleza Skin & Hair Unisex Salon | Mayur Vihar Phase 1, Delhi</title>
+    <meta name="description" content="Luxury presentation demo website for La Belleza Skin & Hair Unisex Salon, Mayur Vihar Phase 1 / Shashi Garden, Delhi. Explore hair styling, colour, skincare, makeup, and book appointments on WhatsApp.">
+    <!-- SVG Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='32' fill='%231C1917'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia, serif' font-size='28' fill='%23C6A46C'%3ELB%3C/text%3E%3C/svg%3E">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond (Luxury Serif) & Inter (Clean Sans) -->
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F5',
+                        beige: '#EFE9E1',
+                        champagne: '#C6A46C',
+                        'champagne-dark': '#A88750',
+                        charcoal: '#1C1917',
+                        'charcoal-soft': '#292524'
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        sans: ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FAF8F5;
+            color: #1C1917;
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .font-editorial {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+        }
+        .hero-editorial {
+            background-image: linear-gradient(105deg, rgba(28, 25, 23, 0.82) 0%, rgba(28, 25, 23, 0.55) 55%, rgba(28, 25, 23, 0.35) 100%),
+                              url('https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85');
+            background-size: cover;
+            background-position: center;
+        }
+        .whatsapp-float {
+            box-shadow: 0 10px 28px rgba(37, 211, 102, 0.38);
+        }
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.35s ease;
+        }
+        .faq-item.open .faq-answer {
+            max-height: 220px;
+        }
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+        .img-zoom {
+            transition: transform 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .group:hover .img-zoom {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden antialiased">
+
+    <!-- Subtle Demo Notice Bar -->
+    <div class="bg-charcoal text-beige/90 text-[11px] sm:text-xs py-2 px-4 text-center tracking-wide border-b border-champagne/20">
+        <span class="text-champagne font-semibold uppercase tracking-widest mr-1.5">Concept Demo</span>
+        Presentation website for <strong>La Belleza Skin & Hair Unisex Salon</strong>, Mayur Vihar Phase 1 / Shashi Garden, Delhi. Unverified offers, timings, and sample reviews are editable demo placeholders.
+    </div>
+
+    <!-- Sticky Luxury Navigation -->
+    <header class="bg-ivory/95 backdrop-blur-md sticky top-0 z-40 border-b border-beige">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 sm:h-20 flex items-center justify-between">
+            <!-- Brand Wordmark -->
+            <a href="#home" class="flex items-center gap-3 focus:outline-none">
+                <div class="w-10 h-10 rounded-full border border-champagne bg-charcoal text-champagne flex items-center justify-center font-editorial text-lg font-semibold tracking-wider shrink-0">
+                    LB
+                </div>
+                <div>
+                    <span class="font-editorial text-xl sm:text-2xl font-semibold tracking-wide text-charcoal block leading-none">La Belleza</span>
+                    <span class="text-[9px] sm:text-[10px] uppercase tracking-[0.22em] text-champagne-dark block mt-1">Skin & Hair Unisex Salon</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden lg:flex items-center gap-7 text-xs uppercase tracking-[0.15em] font-medium text-charcoal/75">
+                <a href="#home" class="hover:text-champagne-dark transition">Home</a>
+                <a href="#about" class="hover:text-champagne-dark transition">About</a>
+                <a href="#services" class="hover:text-champagne-dark transition">Services</a>
+                <a href="#signature" class="hover:text-champagne-dark transition">Signature</a>
+                <a href="#gallery" class="hover:text-champagne-dark transition">Gallery</a>
+                <a href="#offers" class="hover:text-champagne-dark transition">Offers</a>
+                <a href="#faq" class="hover:text-champagne-dark transition">FAQs</a>
+                <a href="#contact" class="hover:text-champagne-dark transition">Contact</a>
+            </nav>
+
+            <!-- CTA & Mobile Menu Toggle -->
+            <div class="flex items-center gap-3">
+                <a href="#booking" class="hidden sm:inline-flex items-center gap-2 bg-charcoal hover:bg-champagne-dark text-ivory text-[11px] uppercase tracking-[0.18em] font-medium px-5 py-3 rounded-full transition duration-300">
+                    Book Now
+                </a>
+                <button onclick="toggleMobileMenu()" aria-label="Toggle Menu" class="lg:hidden w-10 h-10 rounded-full border border-beige bg-white text-charcoal flex items-center justify-center transition">
+                    <i id="menu-icon" class="fa-solid fa-bars text-base"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-ivory border-t border-beige px-5 py-5 space-y-1 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">Home</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">About Us</a>
+            <a href="#services" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">Services</a>
+            <a href="#signature" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">Signature Experiences</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">Gallery</a>
+            <a href="#offers" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">Special Offers</a>
+            <a href="#faq" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark border-b border-beige/60">FAQs</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block py-2.5 text-xs uppercase tracking-[0.18em] text-charcoal/80 hover:text-champagne-dark">Contact</a>
+            <div class="pt-4">
+                <button onclick="openQuickWhatsApp('General Appointment Enquiry')" class="w-full bg-[#25D366] text-white text-xs uppercase tracking-[0.15em] font-semibold py-3.5 rounded-full flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Book on WhatsApp
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. HERO BANNER SECTION -->
+    <section id="home" class="hero-editorial text-ivory py-24 sm:py-32 lg:py-40 px-4 sm:px-6 lg:px-8 relative">
+        <div class="max-w-7xl mx-auto">
+            <div class="max-w-2xl">
+                <p class="inline-flex items-center gap-2 text-champagne text-[11px] uppercase tracking-[0.28em] font-medium mb-5">
+                    <span class="w-8 h-[1px] bg-champagne"></span> Mayur Vihar Phase 1 • Shashi Garden, Delhi
+                </p>
+                <h1 class="font-editorial text-4xl sm:text-6xl lg:text-7xl font-medium leading-[1.08] tracking-tight mb-6">
+                    Refined Beauty, <br><em class="text-champagne font-normal">Effortless</em> Elegance.
+                </h1>
+                <p class="text-beige/90 text-sm sm:text-base lg:text-lg font-light leading-relaxed mb-9 max-w-xl">
+                    Discover bespoke hair artistry, rejuvenating skin rituals, and luxury makeup tailored for you at La Belleza Skin & Hair Unisex Salon.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3.5">
+                    <a href="#booking" class="bg-champagne hover:bg-champagne-dark text-charcoal text-xs uppercase tracking-[0.2em] font-semibold px-8 py-4 rounded-full text-center transition duration-300 shadow-lg">
+                        Book an Appointment
+                    </a>
+                    <button onclick="openQuickWhatsApp('Hero Banner Appointment Request')" class="bg-ivory/10 hover:bg-ivory/20 backdrop-blur-sm border border-ivory/40 text-ivory text-xs uppercase tracking-[0.18em] font-medium px-8 py-4 rounded-full flex items-center justify-center gap-2.5 transition duration-300">
+                        <i class="fa-brands fa-whatsapp text-lg text-[#25D366]"></i> Book on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ABOUT US SECTION -->
+    <section id="about" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory border-b border-beige">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-6 relative">
+                <div class="overflow-hidden rounded-3xl shadow-2xl border border-beige">
+                    <img src="https://images.unsplash.com/photo-1522337360788-8b13dee7a37e?auto=format&fit=crop&w=1000&q=80"
+                         onerror="this.src='https://placehold.co/800x950/EFE9E1/1C1917?text=Luxury+Salon+Interior+Demo'"
+                         alt="Luxury salon interior aesthetic demo" class="w-full h-80 sm:h-[480px] object-cover">
+                </div>
+                <div class="hidden sm:block absolute -bottom-6 -right-6 bg-charcoal text-ivory p-6 rounded-2xl shadow-xl border border-champagne/30 max-w-[230px]">
+                    <p class="font-editorial text-2xl text-champagne leading-tight">Unisex Luxury Care</p>
+                    <p class="text-[11px] text-beige/80 mt-1.5 leading-relaxed">Editable placeholder highlighting personalized consultations and hygiene standards.</p>
+                </div>
+            </div>
+            <div class="lg:col-span-6 lg:pl-6">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-3">Our Philosophy</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal leading-tight mb-6">
+                    Where Modern Craft Meets Calm Indulgence
+                </h2>
+                <p class="text-charcoal/75 text-sm sm:text-base leading-relaxed mb-4">
+                    <em>[Editable Introduction Placeholder]</em> Nestled in Mayur Vihar Phase 1 / Shashi Garden, Delhi, La Belleza Skin & Hair Unisex Salon is dedicated to delivering elevated grooming and beauty experiences in a serene, welcoming setting.
+                </p>
+                <p class="text-charcoal/75 text-sm sm:text-base leading-relaxed mb-8">
+                    This section can be updated with the salon's verified story, product partners, and stylist expertise to create a truly authentic brand presence.
+                </p>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-4 border-t border-beige">
+                    <div>
+                        <h3 class="font-editorial text-xl font-semibold text-charcoal mb-1">Tailored Consultations</h3>
+                        <p class="text-xs text-charcoal/65 leading-relaxed">Personalized hair and skin assessments before every service.</p>
+                    </div>
+                    <div>
+                        <h3 class="font-editorial text-xl font-semibold text-charcoal mb-1">Refined Ambience</h3>
+                        <p class="text-xs text-charcoal/65 leading-relaxed">Hygienic, calm space designed for comfort and relaxation.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SERVICES SECTION -->
+    <section id="services" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-beige/45">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Editable Service Menu</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal mb-3">Our Services</h2>
+                <p class="text-sm text-charcoal/65">All categories below are demo placeholders and can be customized to match the salon's exact menu and pricing.</p>
+            </div>
+            <div id="services-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+                <!-- Populated dynamically from SALON_CONFIG -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. SIGNATURE SERVICES SECTION -->
+    <section id="signature" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-charcoal text-ivory">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-14">
+                <div>
+                    <p class="text-champagne text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Curated Experiences</p>
+                    <h2 class="font-editorial text-3xl sm:text-5xl font-medium">Signature Services</h2>
+                </div>
+                <p class="text-xs sm:text-sm text-beige/70 max-w-md">Editable luxury highlights showcasing the salon's flagship hair, skin, and bridal transformations.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="group relative rounded-3xl overflow-hidden h-80 sm:h-[420px] border border-champagne/20">
+                    <img src="https://images.unsplash.com/photo-1595476108010-b4d1f102b1b1?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://placehold.co/900x600/292524/C6A46C?text=Signature+Hair+Ritual+Demo'"
+                         alt="Signature hair transformation demo" class="img-zoom w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/30 to-transparent p-7 sm:p-9 flex flex-col justify-end">
+                        <span class="text-champagne text-[10px] uppercase tracking-[0.25em] mb-1.5">Demo Highlight</span>
+                        <h3 class="font-editorial text-3xl font-medium mb-2">Couture Hair Colour & Rituals</h3>
+                        <p class="text-xs sm:text-sm text-beige/80 mb-5 max-w-md">Custom balayage, glossing, and restorative spa treatments designed for lasting shine.</p>
+                        <button onclick="openQuickWhatsApp('Couture Hair Colour & Rituals')" class="w-fit text-xs uppercase tracking-[0.18em] text-champagne border-b border-champagne pb-1 hover:text-white hover:border-white transition">
+                            Request Details on WhatsApp →
+                        </button>
+                    </div>
+                </div>
+                <div class="group relative rounded-3xl overflow-hidden h-80 sm:h-[420px] border border-champagne/20">
+                    <img src="https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1200&q=80"
+                         onerror="this.src='https://placehold.co/900x600/292524/C6A46C?text=Bridal+%26+Glam+Makeup+Demo'"
+                         alt="Luxury bridal makeup demo" class="img-zoom w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/95 via-charcoal/30 to-transparent p-7 sm:p-9 flex flex-col justify-end">
+                        <span class="text-champagne text-[10px] uppercase tracking-[0.25em] mb-1.5">Demo Highlight</span>
+                        <h3 class="font-editorial text-3xl font-medium mb-2">Editorial & Bridal Makeup</h3>
+                        <p class="text-xs sm:text-sm text-beige/80 mb-5 max-w-md">Soft-focus, camera-ready makeup artistry tailored for weddings, receptions, and special occasions.</p>
+                        <button onclick="openQuickWhatsApp('Editorial & Bridal Makeup')" class="w-fit text-xs uppercase tracking-[0.18em] text-champagne border-b border-champagne pb-1 hover:text-white hover:border-white transition">
+                            Request Details on WhatsApp →
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. GALLERY SECTION -->
+    <section id="gallery" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Lookbook</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal mb-3">Salon Gallery</h2>
+                <p class="text-sm text-charcoal/65">Replaceable editorial demo imagery showcasing hair, skincare, makeup, and interiors.</p>
+            </div>
+            <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SPECIAL OFFERS SECTION (EDITABLE PLACEHOLDERS) -->
+    <section id="offers" class="py-20 px-4 sm:px-6 lg:px-8 bg-beige/55 border-y border-beige">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Seasonal Packages (Demo)</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal mb-3">Special Offers</h2>
+                <p class="text-sm text-charcoal/65">No fabricated discounts are shown. Use these editable cards to publish verified salon packages.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-ivory rounded-3xl p-8 border border-champagne/30 shadow-sm text-center flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-semibold">Editable Placeholder</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-charcoal mt-2 mb-3">[Hair Care Package Placeholder]</h3>
+                        <p class="text-xs text-charcoal/70 leading-relaxed mb-6">Add verified combo details, inclusions, and validity terms here.</p>
+                    </div>
+                    <button onclick="openQuickWhatsApp('Hair Care Package Enquiry')" class="w-full border border-charcoal hover:bg-charcoal hover:text-ivory text-charcoal text-xs uppercase tracking-[0.18em] font-medium py-3 rounded-full transition">
+                        Enquire on WhatsApp
+                    </button>
+                </div>
+                <div class="bg-charcoal text-ivory rounded-3xl p-8 border border-champagne/40 shadow-xl text-center flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne font-semibold">Editable Placeholder</span>
+                        <h3 class="font-editorial text-2xl font-semibold mt-2 mb-3">[Bridal / Groom Package]</h3>
+                        <p class="text-xs text-beige/75 leading-relaxed mb-6">Add verified pre-bridal, makeup, and styling package details here.</p>
+                    </div>
+                    <button onclick="openQuickWhatsApp('Bridal / Groom Package Enquiry')" class="w-full bg-champagne hover:bg-champagne-dark text-charcoal text-xs uppercase tracking-[0.18em] font-semibold py-3 rounded-full transition">
+                        Enquire on WhatsApp
+                    </button>
+                </div>
+                <div class="bg-ivory rounded-3xl p-8 border border-champagne/30 shadow-sm text-center flex flex-col justify-between">
+                    <div>
+                        <span class="text-[10px] uppercase tracking-[0.2em] text-champagne-dark font-semibold">Editable Placeholder</span>
+                        <h3 class="font-editorial text-2xl font-semibold text-charcoal mt-2 mb-3">[Skin & Glow Ritual]</h3>
+                        <p class="text-xs text-charcoal/70 leading-relaxed mb-6">Add verified facial, cleanup, or beauty service bundle details here.</p>
+                    </div>
+                    <button onclick="openQuickWhatsApp('Skin & Glow Ritual Enquiry')" class="w-full border border-charcoal hover:bg-charcoal hover:text-ivory text-charcoal text-xs uppercase tracking-[0.18em] font-medium py-3 rounded-full transition">
+                        Enquire on WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. APPOINTMENT BOOKING SECTION -->
+    <section id="booking" class="py-20 sm:py-28 px-4 sm:px-6 lg:px-8 bg-ivory">
+        <div class="max-w-4xl mx-auto bg-white rounded-3xl p-7 sm:p-12 shadow-xl border border-beige">
+            <div class="text-center mb-9">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Reserve Your Visit</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal mb-3">Book an Appointment</h2>
+                <p class="text-xs sm:text-sm text-charcoal/65 max-w-lg mx-auto">
+                    Submit your preferred date and service to open a pre-filled WhatsApp request to <strong>+91 87965 76868</strong>.
+                    <span class="block mt-1 italic">Appointments are subject to confirmation by the salon team.</span>
+                </p>
+            </div>
+            <form id="booking-form" onsubmit="handleBookingSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label for="bk-name" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Full Name *</label>
+                        <input type="text" id="bk-name" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne focus:ring-1 focus:ring-champagne outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="bk-phone" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Mobile Number *</label>
+                        <input type="tel" id="bk-phone" required pattern="[0-9]{10}" placeholder="10-digit mobile number" class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne focus:ring-1 focus:ring-champagne outline-none text-sm">
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div class="sm:col-span-1">
+                        <label for="bk-service" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Desired Service *</label>
+                        <select id="bk-service" required class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne outline-none text-sm">
+                            <option value="">Select service</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bk-date" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Preferred Date *</label>
+                        <input type="date" id="bk-date" required class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne outline-none text-sm">
+                    </div>
+                    <div>
+                        <label for="bk-time" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Preferred Time *</label>
+                        <input type="time" id="bk-time" required class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne outline-none text-sm">
+                    </div>
+                </div>
+                <div>
+                    <label for="bk-notes" class="block text-[11px] uppercase tracking-wider font-semibold text-charcoal/80 mb-1.5">Additional Message</label>
+                    <textarea id="bk-notes" rows="3" placeholder="Any specific styling preferences or questions..." class="w-full px-4 py-3 rounded-xl border border-beige bg-ivory/50 focus:border-champagne outline-none text-sm"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs sm:text-sm uppercase tracking-[0.18em] font-semibold py-4 rounded-full shadow-lg transition flex items-center justify-center gap-2.5">
+                    <i class="fa-brands fa-whatsapp text-xl"></i> Send Appointment Request on WhatsApp
+                </button>
+            </form>
+            <p class="text-[11px] text-center text-charcoal/55 mt-4">
+                Note: Submitting this form prepares a WhatsApp message. Your appointment is confirmed only after the salon replies.
+            </p>
+        </div>
+    </section>
+
+    <!-- 8. TESTIMONIALS SECTION (DEMO/SAMPLE ONLY) -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 bg-beige/40 border-t border-beige">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Sample Demo Content</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal mb-2">Client Reflections</h2>
+                <p class="text-xs text-charcoal/60">Clearly labelled placeholder cards ready to be replaced with verified client reviews.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-ivory p-7 rounded-3xl border border-beige shadow-sm">
+                    <span class="text-[10px] uppercase tracking-widest text-champagne-dark font-semibold">Sample Testimonial</span>
+                    <p class="font-editorial text-lg italic text-charcoal/85 my-4 leading-relaxed">
+                        "[Replace with a verified customer review about their hair styling or colour experience.]"
+                    </p>
+                    <p class="text-xs font-semibold text-charcoal">— [Client Name Placeholder]</p>
+                </div>
+                <div class="bg-ivory p-7 rounded-3xl border border-beige shadow-sm">
+                    <span class="text-[10px] uppercase tracking-widest text-champagne-dark font-semibold">Sample Testimonial</span>
+                    <p class="font-editorial text-lg italic text-charcoal/85 my-4 leading-relaxed">
+                        "[Replace with a verified customer review about facials, hygiene, or ambience.]"
+                    </p>
+                    <p class="text-xs font-semibold text-charcoal">— [Client Name Placeholder]</p>
+                </div>
+                <div class="bg-ivory p-7 rounded-3xl border border-beige shadow-sm">
+                    <span class="text-[10px] uppercase tracking-widest text-champagne-dark font-semibold">Sample Testimonial</span>
+                    <p class="font-editorial text-lg italic text-charcoal/85 my-4 leading-relaxed">
+                        "[Replace with a verified customer review about bridal or party makeup.]"
+                    </p>
+                    <p class="text-xs font-semibold text-charcoal">— [Client Name Placeholder]</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. FAQ SECTION -->
+    <section id="faq" class="py-20 px-4 sm:px-6 lg:px-8 bg-ivory border-t border-beige">
+        <div class="max-w-3xl mx-auto">
+            <div class="text-center mb-10">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold mb-2">Information</p>
+                <h2 class="font-editorial text-3xl sm:text-5xl font-medium text-charcoal">Frequently Asked Questions</h2>
+            </div>
+            <div id="faq-container" class="space-y-3">
+                <!-- Populated via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. CONTACT SECTION -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-beige/40 border-t border-beige">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div class="lg:col-span-5 space-y-5">
+                <p class="text-champagne-dark text-[11px] uppercase tracking-[0.25em] font-semibold">Visit Us</p>
+                <h2 class="font-editorial text-3xl sm:text-4xl font-medium text-charcoal">La Belleza Skin & Hair Unisex Salon</h2>
+                <div class="space-y-4 pt-2">
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-charcoal text-champagne flex items-center justify-center shrink-0"><i class="fa-solid fa-location-dot text-sm"></i></div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-charcoal/55">Location</p>
+                            <p class="text-sm text-charcoal font-medium" id="contact-address">Mayur Vihar Phase 1 / Shashi Garden, Delhi, India</p>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-charcoal text-champagne flex items-center justify-center shrink-0"><i class="fa-brands fa-whatsapp text-base"></i></div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-charcoal/55">WhatsApp Booking</p>
+                            <a href="https://wa.me/918796576868" target="_blank" class="text-sm text-charcoal font-semibold hover:text-champagne-dark transition">+91 87965 76868</a>
+                        </div>
+                    </div>
+                    <div class="flex items-start gap-3.5">
+                        <div class="w-10 h-10 rounded-full bg-charcoal text-champagne flex items-center justify-center shrink-0"><i class="fa-regular fa-clock text-sm"></i></div>
+                        <div>
+                            <p class="text-[11px] uppercase tracking-wider font-semibold text-charcoal/55">Opening Hours (Placeholder)</p>
+                            <p class="text-sm text-charcoal font-medium" id="contact-hours">[Add Verified Salon Timings]</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="lg:col-span-7">
+                <div class="bg-ivory rounded-3xl h-72 flex flex-col items-center justify-center text-center p-6 border border-dashed border-champagne/60">
+                    <i class="fa-solid fa-map-location-dot text-4xl text-champagne-dark mb-3"></i>
+                    <h3 class="font-editorial text-2xl font-medium text-charcoal">Google Maps Location Placeholder</h3>
+                    <p class="text-xs text-charcoal/65 mt-1 max-w-md">Mayur Vihar Phase 1 / Shashi Garden, Delhi. Embed the verified Google Maps iframe here.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 11. PREMIUM FOOTER -->
+    <footer class="bg-charcoal text-beige pt-16 pb-10 px-4 sm:px-6 lg:px-8 border-t border-champagne/20">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-beige/10">
+            <div class="md:col-span-2">
+                <h3 class="font-editorial text-3xl text-champagne mb-2">La Belleza</h3>
+                <p class="text-[11px] uppercase tracking-[0.22em] text-beige/60 mb-4">Skin & Hair Unisex Salon</p>
+                <p class="text-xs text-beige/70 max-w-sm leading-relaxed mb-5">
+                    Presentation demo website featuring editable service categories, offers, and sample testimonials.
+                </p>
+                <button onclick="openQuickWhatsApp('Footer Appointment Enquiry')" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe5d] text-white text-xs font-semibold px-5 py-2.5 rounded-full transition">
+                    <i class="fa-brands fa-whatsapp text-base"></i> Book on WhatsApp
+                </button>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold mb-4">Navigation</h4>
+                <ul class="space-y-2.5 text-xs text-beige/75">
+                    <li><a href="#about" class="hover:text-champagne transition">About Us</a></li>
+                    <li><a href="#services" class="hover:text-champagne transition">Services</a></li>
+                    <li><a href="#gallery" class="hover:text-champagne transition">Gallery</a></li>
+                    <li><a href="#booking" class="hover:text-champagne transition">Book Appointment</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-xs uppercase tracking-[0.2em] text-champagne font-semibold mb-4">Connect</h4>
+                <p class="text-xs text-beige/75 mb-3">Mayur Vihar Phase 1 / Shashi Garden, Delhi</p>
+                <p class="text-xs text-beige/75 mb-4">+91 87965 76868</p>
+                <div class="flex gap-3">
+                    <a href="#contact" aria-label="Instagram" class="w-9 h-9 rounded-full border border-beige/25 hover:border-champagne hover:text-champagne flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#contact" aria-label="Facebook" class="w-9 h-9 rounded-full border border-beige/25 hover:border-champagne hover:text-champagne flex items-center justify-center transition"><i class="fa-brands fa-facebook-f"></i></a>
+                    <a href="https://wa.me/918796576868" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-beige/25 hover:border-[#25D366] hover:text-[#25D366] flex items-center justify-center transition"><i class="fa-brands fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto pt-6 text-center text-[11px] text-beige/45">
+            © 2026 Concept Demo • La Belleza Skin & Hair Unisex Salon, Delhi. All demo images & sample content are replaceable.
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <button onclick="openQuickWhatsApp('Floating WhatsApp Button Enquiry')" aria-label="Book Appointment on WhatsApp" class="whatsapp-float fixed bottom-6 right-6 z-40 bg-[#25D366] hover:bg-[#1ebe5d] text-white w-14 h-14 rounded-full flex items-center justify-center transition hover:scale-105">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+    </button>
+
+    <script>
+        /**
+         * =================================================================
+         * CENTRAL EDITABLE CONFIGURATION
+         * Replace demo categories, timings, and gallery items as needed.
+         * =================================================================
+         */
+        const SALON_CONFIG = {
+            brandName: "La Belleza Skin & Hair Unisex Salon",
+            location: "Mayur Vihar Phase 1 / Shashi Garden, Delhi, India",
+            whatsappNumber: "918796576868",
+            hoursPlaceholder: "[Add Verified Salon Timings]",
+            services: [
+                {
+                    name: "Haircut & Styling",
+                    desc: "Editable demo category for precision cuts, blow-dries, and occasion styling.",
+                    img: "https://images.unsplash.com/photo-1562322140-8baeececf3df?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    name: "Hair Colour",
+                    desc: "Editable demo category for global colour, highlights, balayage, and root touch-ups.",
+                    img: "https://images.unsplash.com/photo-1522337094846-8a818192de1f?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    name: "Hair Treatment",
+                    desc: "Editable demo category for hair spa, smoothening, keratin, and repair therapies.",
+                    img: "https://images.unsplash.com/photo-1519699047748-de8e457a634e?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    name: "Skincare & Facials",
+                    desc: "Editable demo category for customized facials, cleanups, and glow treatments.",
+                    img: "https://images.unsplash.com/photo-1570172619644-dfd03ed5d881?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    name: "Makeup",
+                    desc: "Editable demo category for party, engagement, HD, and bridal makeup artistry.",
+                    img: "https://images.unsplash.com/photo-1512496015851-a90fb38ba796?auto=format&fit=crop&w=900&q=80"
+                },
+                {
+                    name: "Beauty Services",
+                    desc: "Editable demo category for waxing, threading, manicure, pedicure, and grooming.",
+                    img: "https://images.unsplash.com/photo-1516975080664-ed2fc6a32937?auto=format&fit=crop&w=900&q=80"
+                }
+            ],
+            gallery: [
+                { title: "Hair Styling Lookbook", img: "https://images.unsplash.com/photo-1580618672591-eb180b1a973f?auto=format&fit=crop&w=800&q=80" },
+                { title: "Luxury Salon Ambience", img: "https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?auto=format&fit=crop&w=800&q=80" },
+                { title: "Skin Care Rituals", img: "https://images.unsplash.com/photo-1515377905703-c4788e51af15?auto=format&fit=crop&w=800&q=80" },
+                { title: "Bridal & Glam Makeup", img: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?auto=format&fit=crop&w=800&q=80" },
+                { title: "Hair Colour & Gloss", img: "https://images.unsplash.com/photo-1605497788044-5a32c7078486?auto=format&fit=crop&w=800&q=80" },
+                { title: "Beauty & Grooming", img: "https://images.unsplash.com/photo-1522338242992-e1a54906a8da?auto=format&fit=crop&w=800&q=80" }
+            ],
+            faqs: [
+                { q: "How do I request an appointment?", a: "Fill out the appointment booking form or tap any 'Book on WhatsApp' button to send your request to +91 87965 76868. Our salon team will confirm your slot." },
+                { q: "Are appointments automatically confirmed when I submit the form?", a: "No. Submitting the form sends a pre-filled WhatsApp request. Your appointment is confirmed only after the salon replies with availability." },
+                { q: "Where is La Belleza Skin & Hair Unisex Salon located?", a: "We are located in Mayur Vihar Phase 1 / Shashi Garden, Delhi. The exact verified map pin can be embedded in the Contact section." },
+                { q: "Where can I check verified service prices?", a: "Because this is a presentation demo, prices are not invented here. Message us on WhatsApp for our latest service menu and consultation." }
+            ]
+        };
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            menu.classList.toggle('hidden');
+            icon.className = menu.classList.contains('hidden') ? 'fa-solid fa-bars text-base' : 'fa-solid fa-xmark text-base';
+        }
+
+        function initSalon() {
+            document.getElementById('contact-address').textContent = SALON_CONFIG.location;
+            document.getElementById('contact-hours').textContent = SALON_CONFIG.hoursPlaceholder;
+
+            // Populate Services Grid & Booking Dropdown
+            const servicesGrid = document.getElementById('services-grid');
+            const serviceSelect = document.getElementById('bk-service');
+
+            servicesGrid.innerHTML = SALON_CONFIG.services.map(s => `
+                <div class="group bg-ivory rounded-3xl overflow-hidden border border-beige shadow-sm hover:shadow-xl transition duration-300 flex flex-col">
+                    <div class="relative h-56 overflow-hidden">
+                        <img src="${s.img}" onerror="this.src='https://placehold.co/700x500/EFE9E1/1C1917?text=Salon+Service+Demo'" alt="${s.name} demo image" class="img-zoom w-full h-full object-cover">
+                        <span class="absolute top-3.5 left-3.5 bg-charcoal/80 backdrop-blur-sm text-champagne text-[9px] uppercase tracking-[0.2em] px-3 py-1 rounded-full">Demo Category</span>
+                    </div>
+                    <div class="p-7 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-editorial text-2xl font-semibold text-charcoal mb-2">${s.name}</h3>
+                            <p class="text-xs text-charcoal/70 leading-relaxed mb-6">${s.desc}</p>
+                        </div>
+                        <button onclick="openQuickWhatsApp('${s.name}')" class="w-full border border-charcoal/25 hover:border-charcoal hover:bg-charcoal hover:text-ivory text-charcoal text-[11px] uppercase tracking-[0.18em] font-medium py-3 rounded-full transition flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-sm text-[#25D366]"></i> Book Appointment on WhatsApp
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            serviceSelect.innerHTML += SALON_CONFIG.services.map(s => `<option value="${s.name}">${s.name}</option>`).join('');
+
+            // Populate Gallery
+            document.getElementById('gallery-grid').innerHTML = SALON_CONFIG.gallery.map(item => `
+                <div class="group relative rounded-2xl overflow-hidden h-64 border border-beige shadow-sm">
+                    <img src="${item.img}" onerror="this.src='https://placehold.co/600x450/EFE9E1/1C1917?text=Gallery+Demo+Image'" alt="${item.title}" class="img-zoom w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-charcoal/80 via-transparent to-transparent flex items-end p-5">
+                        <div>
+                            <p class="font-editorial text-xl text-ivory">${item.title}</p>
+                            <p class="text-[10px] text-champagne uppercase tracking-widest">Demo Image</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate FAQs
+            document.getElementById('faq-container').innerHTML = SALON_CONFIG.faqs.map(faq => `
+                <div class="faq-item bg-white rounded-2xl border border-beige overflow-hidden">
+                    <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 flex items-center justify-between font-editorial text-xl font-medium text-charcoal hover:bg-beige/30 transition">
+                        <span>${faq.q}</span>
+                        <i class="faq-icon fa-solid fa-chevron-down text-xs text-champagne-dark transition-transform duration-300 shrink-0 ml-3"></i>
+                    </button>
+                    <div class="faq-answer px-6 text-xs sm:text-sm text-charcoal/70 leading-relaxed">
+                        <p class="pb-5">${faq.a}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFaq(btn) {
+            btn.closest('.faq-item').classList.toggle('open');
+        }
+
+        function openQuickWhatsApp(context) {
+            const msg = `Hello ${SALON_CONFIG.brandName},\nI would like to enquire / request an appointment for: ${context}.\nPlease share availability and details.`;
+            window.open(`https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        function handleBookingSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('bk-name').value.trim();
+            const phone = document.getElementById('bk-phone').value.trim();
+            const service = document.getElementById('bk-service').value;
+            const date = document.getElementById('bk-date').value;
+            const time = document.getElementById('bk-time').value;
+            const notes = document.getElementById('bk-notes').value.trim() || "No additional message.";
+
+            const msg = `Hello ${SALON_CONFIG.brandName},\n\nI would like to request an appointment (subject to confirmation):\n\nName: ${name}\nMobile: ${phone}\nService: ${service}\nPreferred Date: ${date}\nPreferred Time: ${time}\nMessage: ${notes}`;
+            window.open(`https://wa.me/${SALON_CONFIG.whatsappNumber}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        window.onload = initSalon;
+    </script>
+</body>
+</html>
